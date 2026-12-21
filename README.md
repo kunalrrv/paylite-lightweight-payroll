@@ -39,4 +39,6 @@ Build for production:
 npm run build
 ```
 
+Explore the interactive runtime and deployment diagrams at `/flow.html` (for example, `http://localhost:5173/flow.html` while running the dev server).
+
 > Data persists in browser `localStorage` via `src/services/store.js` with tenant-scoped queries so you can swap in a REST/Postgres backend later. Use the reset icon in the sidebar footer to restore the default sample dataset anytime.
