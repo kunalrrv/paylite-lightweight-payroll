@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { LoginView } from './components/LoginView';
 import { ToastStack } from './components/Toast';
+import { MarketingView } from './views/MarketingView';
 import { OverviewView } from './views/OverviewView';
 import { EmployeesView } from './views/EmployeesView';
 import { PayrollView } from './views/PayrollView';
@@ -26,6 +27,21 @@ function defaultPageForRole(role) {
   return 'overview';
 }
 
+function parseHashRoute() {
+  const hash = window.location.hash || '';
+  if (hash.startsWith('#/signup')) {
+    const query = hash.split('?')[1] || '';
+    const params = new URLSearchParams(query);
+    const plan = params.get('plan');
+    const validPlan = ['starter', 'growth', 'scale'].includes(plan) ? plan : 'starter';
+    return { view: 'signup', planId: validPlan };
+  }
+  if (hash.startsWith('#/login')) {
+    return { view: 'login', planId: 'starter' };
+  }
+  return { view: 'landing', planId: 'starter' };
+}
+
 export function App() {
   const [state, setState] = useState(() => loadState());
   const [currentUserId, setCurrentUserId] = useState(null);
@@ -33,10 +49,26 @@ export function App() {
   const [activePage, setActivePage] = useState('overview');
   const [autoOpenPayroll, setAutoOpenPayroll] = useState(false);
   const [toasts, setToasts] = useState([]);
+  const [authRoute, setAuthRoute] = useState(() => parseHashRoute());
+
+  useEffect(() => {
+    const onHashChange = () => setAuthRoute(parseHashRoute());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     saveState(state);
   }, [state]);
+
+  function navigatePublic(view, planId = 'starter') {
+    const nextHash = view === 'signup' ? `#/signup?plan=${planId}` : view === 'login' ? '#/login' : '#/';
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    setAuthRoute({ view, planId });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
 
   function pushToast(message, tone = 'success') {
     const id = makeId('toast');
@@ -222,6 +254,7 @@ export function App() {
   function handleLogout() {
     setCurrentUserId(null);
     setImpersonatedTenantId(null);
+    navigatePublic('login');
   }
 
   function handleResetDemo() {
@@ -229,6 +262,7 @@ export function App() {
     setState(fresh);
     setCurrentUserId(null);
     setImpersonatedTenantId(null);
+    navigatePublic('landing');
     pushToast('Sample data restored to defaults.', 'success');
   }
 
@@ -475,12 +509,44 @@ export function App() {
   }
 
   if (!currentUser) {
+    if (authRoute.view === 'landing') {
+      return (
+        <>
+          <MarketingView
+            onOpenLogin={() => navigatePublic('login')}
+            onOpenSignup={(planId) => navigatePublic('signup', planId)}
+            onLaunchDemo={(email) => {
+              const res = handleLogin(email, 'demo123');
+              if (res.ok) {
+                window.location.hash = '#/app';
+              } else {
+                pushToast(res.error || 'Could not launch sample account.', 'danger');
+              }
+            }}
+          />
+          <ToastStack toasts={toasts} />
+        </>
+      );
+    }
+
     return (
       <>
         <LoginView
+          key={`${authRoute.view}-${authRoute.planId}`}
           users={state.users}
-          onLogin={handleLogin}
-          onRegisterTenant={(payload) => provisionTenant(payload, true)}
+          initialMode={authRoute.view === 'signup' ? 'signup' : 'login'}
+          initialPlanId={authRoute.planId}
+          onBackToHome={() => navigatePublic('landing')}
+          onLogin={(email, password) => {
+            const res = handleLogin(email, password);
+            if (res.ok) window.location.hash = '#/app';
+            return res;
+          }}
+          onRegisterTenant={(payload) => {
+            const res = provisionTenant(payload, true);
+            if (res.ok) window.location.hash = '#/app';
+            return res;
+          }}
         />
         <ToastStack toasts={toasts} />
       </>

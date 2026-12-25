@@ -11,8 +11,15 @@ const DEMO_HIGHLIGHTS = [
   { email: 'priya@verbenabakery.co', role: 'HR_MANAGER', badge: 'badge-success', desc: 'Verbena Bakery Co. · Scale plan · Weekly payroll' },
 ];
 
-export function LoginView({ users, onLogin, onRegisterTenant }) {
-  const [mode, setMode] = useState('login');
+export function LoginView({
+  users,
+  initialMode = 'login',
+  initialPlanId = 'starter',
+  onBackToHome,
+  onLogin,
+  onRegisterTenant,
+}) {
+  const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState('elena@harborcoffee.co');
   const [password, setPassword] = useState('demo123');
   const [error, setError] = useState('');
@@ -23,7 +30,7 @@ export function LoginView({ users, onLogin, onRegisterTenant }) {
   const [signupEmail, setSignupEmail] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
   const [frequency, setFrequency] = useState('biweekly');
-  const [planId, setPlanId] = useState('starter');
+  const [planId, setPlanId] = useState(initialPlanId);
 
   function handleLoginSubmit(e) {
     e.preventDefault();
@@ -61,6 +68,11 @@ export function LoginView({ users, onLogin, onRegisterTenant }) {
     <main className="auth-page">
       <section className="auth-form-side">
         <div className="auth-card">
+          {onBackToHome && (
+            <button type="button" className="auth-back-link" onClick={onBackToHome}>
+              ← Back to Paylite home
+            </button>
+          )}
           <div className="brand-mark-row">
             <BrandMark size={30} />
             <span className="brand-name">Paylite</span>

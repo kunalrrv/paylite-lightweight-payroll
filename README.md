@@ -4,6 +4,7 @@ Paylite is a minimalistic, multi-tenant payroll and HRMS web application built f
 
 ## Features
 
+- **Marketing Site & Unified App**: Public landing page describing features, interactive payroll preview, role showcase, synced monthly pricing, and sample testimonials—wired directly to sign-in (`#/login`), plan-specific signup (`#/signup?plan=growth`), and one-click sample demos in the same repository.
 - **Multi-Tenant SaaS Workspaces**: Independent companies with strict `tenantId` data isolation, tenant onboarding signup, and a Platform Super Admin console to manage MRR, suspend/activate companies, and preview tenant workspaces.
 - **Monthly Subscription Model**: Flat monthly plans (**Starter** `$29/mo`, **Growth** `$69/mo`, **Scale** `$129/mo`) with active seat limits, instant plan upgrades/downgrades, and invoice history.
 - **Employee Records**: Full CRUD for designations, departments, employment type, salary/hourly compensation, custom pay frequency overrides, annual holiday allowances, holiday & overtime multipliers, masked banking & tax details, and emergency contacts.
