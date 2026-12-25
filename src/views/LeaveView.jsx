@@ -103,19 +103,19 @@ export function LeaveView({
   const [cfNote, setCfNote] = useState('');
   const [cfError, setCfError] = useState('');
 
-  const availableYears = useMemo(
-    () => getAvailableLeaveYears(leaveRequests, employees),
-    [leaveRequests, employees]
-  );
-
   // Base scoped requests
   const baseRequests = useMemo(() => {
     const list =
-      mode === 'employee' && currentEmployee
-        ? leaveRequests.filter((r) => r.employeeId === currentEmployee.id)
-        : leaveRequests;
+      mode === 'admin'
+        ? leaveRequests
+        : leaveRequests.filter((r) => currentEmployee && r.employeeId === currentEmployee.id);
     return [...list].sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
   }, [mode, currentEmployee, leaveRequests]);
+
+  const availableYears = useMemo(
+    () => getAvailableLeaveYears(baseRequests, employees),
+    [baseRequests, employees]
+  );
 
   // Filtered + paginated requests log
   const filteredRequests = useMemo(() => {
@@ -302,6 +302,15 @@ export function LeaveView({
     setBalMonth('all');
     setBalDay('all');
     setBalPage(1);
+  }
+
+  if (mode === 'employee' && !currentEmployee) {
+    return (
+      <div className="empty-state card">
+        <h3>Profile not linked</h3>
+        <p>Please contact your workspace administrator about your employee profile.</p>
+      </div>
+    );
   }
 
   return (

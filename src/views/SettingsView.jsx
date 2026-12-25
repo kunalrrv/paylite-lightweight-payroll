@@ -215,13 +215,14 @@ export function TeamAccessView({ tenant, tenantUsers, employees, onInviteUser, o
   function handleInvite(e) {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
-    onInviteUser({
+    const invited = onInviteUser({
       name: name.trim(),
       email: email.trim(),
       role,
       employeeId: role === 'EMPLOYEE' ? employeeId : null,
       title: employees.find((emp) => emp.id === employeeId)?.designation || ROLE_LABELS[role],
     });
+    if (!invited) return;
     setName('');
     setEmail('');
     setModalOpen(false);
