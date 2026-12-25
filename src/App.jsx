@@ -520,10 +520,14 @@ export function App() {
   }
 
   function handleInviteUser(payload) {
-    if (!activeTenant) return;
+    if (!activeTenant || !can(effectiveRole, 'team.manage')) return false;
+    if (payload.role === 'EMPLOYEE' && !tenantEmployees.some((emp) => emp.id === payload.employeeId)) {
+      pushToast('Select an employee profile from this workspace before inviting an Employee.', 'danger');
+      return false;
+    }
     if (state.users.some((u) => u.email.toLowerCase() === payload.email.toLowerCase())) {
       pushToast('A user with that email already exists.', 'danger');
-      return;
+      return false;
     }
     setState((prev) => ({
       ...prev,
@@ -539,12 +543,22 @@ export function App() {
       auditLog: addAudit(prev, activeTenant.id, currentUser.name, `Granted ${payload.role} access to ${payload.email}`),
     }));
     pushToast(`Invited ${payload.name} (password: demo123).`);
+    return true;
   }
 
   function handleChangeUserRole(userId, newRole) {
+    if (!activeTenant || !can(effectiveRole, 'team.manage')) return;
+    const user = tenantUsers.find((u) => u.id === userId);
+    if (!user) return;
+    if (newRole === 'EMPLOYEE' && !tenantEmployees.some((emp) => emp.id === user.employeeId)) {
+      pushToast('This account needs a linked employee profile in this workspace before it can switch to Employee.', 'danger');
+      return;
+    }
     setState((prev) => ({
       ...prev,
-      users: prev.users.map((u) => (u.id === userId ? { ...u, role: newRole } : u)),
+      users: prev.users.map((u) =>
+        u.id === userId && u.tenantId === activeTenant.id ? { ...u, role: newRole } : u
+      ),
     }));
     pushToast('User role updated.');
   }
@@ -626,14 +640,17 @@ export function App() {
     }
 
     if (effectiveRole === 'EMPLOYEE') {
+      const employeeLeaves = currentEmployee
+        ? tenantLeaves.filter((leave) => leave.employeeId === currentEmployee.id)
+        : [];
       if (activePage === 'my-leave') {
         return (
           <LeaveView
             mode="employee"
             tenant={activeTenant}
-            employees={tenantEmployees}
+            employees={currentEmployee ? [currentEmployee] : []}
             currentEmployee={currentEmployee}
-            leaveRequests={tenantLeaves}
+            leaveRequests={employeeLeaves}
             onSubmitLeave={handleSubmitLeave}
           />
         );
@@ -644,7 +661,7 @@ export function App() {
           tenant={activeTenant}
           employee={currentEmployee}
           payrollRuns={tenantRuns}
-          leaveRequests={tenantLeaves}
+          leaveRequests={employeeLeaves}
           onNavigate={setActivePage}
         />
       );
