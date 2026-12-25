@@ -211,6 +211,13 @@ export function addDays(isoDate, days) {
   return d.toISOString().slice(0, 10);
 }
 
+function quoteCsvText(value) {
+  const text = value ?? '';
+  // CSV quotes preserve field boundaries; the apostrophe marks formula-like cells as text.
+  const needsTextPrefix = /^[\t\r\n]|^\s*[=+\-@＝＋－＠]/u.test(text);
+  return `"${needsTextPrefix ? "'" : ''}${text.replace(/"/g, '""')}"`;
+}
+
 /** Export a payroll run to downloadable CSV */
 export function downloadPayrollCsv(run, tenantName) {
   const headers = [
@@ -232,9 +239,9 @@ export function downloadPayrollCsv(run, tenantName) {
   ];
   const rows = (run.items || []).map((item) => [
     item.employeeCode,
-    `"${(item.employeeName || '').replace(/"/g, '""')}"`,
-    `"${(item.designation || '').replace(/"/g, '""')}"`,
-    `"${(item.department || '').replace(/"/g, '""')}"`,
+    quoteCsvText(item.employeeName),
+    quoteCsvText(item.designation),
+    quoteCsvText(item.department),
     item.basePay.toFixed(2),
     item.holidayDays || 0,
     item.holidayPay.toFixed(2),
