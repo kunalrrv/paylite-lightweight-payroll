@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PayslipModal } from '../components/PayslipModal';
 import { IconFileText } from '../components/Icons';
+import { CURRENT_LEAVE_YEAR, getEmployeeYearBalance } from '../utils/leaveUtils';
 import {
   FREQUENCIES,
   computeNextPayDate,
@@ -34,7 +35,8 @@ export function EmployeePortalView({ section, tenant, employee, payrollRuns, lea
   const latestSlip = myPayslips[0] || null;
   const effFreq = employee.payFrequencyOverride || tenant.settings.defaultFrequency;
   const nextPayDate = computeNextPayDate(latestSlip?.run.payDate, effFreq);
-  const holidayLeft = Math.max(0, employee.holidayAllowance - employee.holidayUsed);
+  const yearBalance = getEmployeeYearBalance(employee, leaveRequests, CURRENT_LEAVE_YEAR);
+  const holidayLeft = yearBalance.availableToApply;
   const pendingCount = leaveRequests.filter((l) => l.employeeId === employee.id && l.status === 'Pending').length;
   const ytdNet = myPayslips.reduce((sum, p) => sum + p.item.netPay, 0);
 
@@ -221,9 +223,17 @@ export function EmployeePortalView({ section, tenant, employee, payrollRuns, lea
           <div className="metric-foot">{FREQUENCIES[effFreq]?.label} schedule</div>
         </div>
         <div className="metric-card">
-          <div className="metric-label">Holiday pay balance</div>
-          <div className="metric-value">{holidayLeft} days</div>
-          <div className="metric-foot">Of {employee.holidayAllowance} annual days · {employee.holidayPayMultiplier}x rate</div>
+          <div className="metric-label">Available holiday balance</div>
+          <div
+            className="metric-value"
+            style={{ color: holidayLeft <= 0 ? 'var(--danger-ink)' : 'var(--ink)' }}
+          >
+            {holidayLeft} days
+          </div>
+          <div className="metric-foot">
+            {yearBalance.totalAllowed} allowed
+            {yearBalance.carryForward > 0 ? ` (+${yearBalance.carryForward} CF)` : ''} · {employee.holidayPayMultiplier}x rate
+          </div>
         </div>
         <div className="metric-card">
           <div className="metric-label">Total paid (recorded)</div>

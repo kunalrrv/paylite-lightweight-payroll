@@ -1,6 +1,6 @@
 import { createSeedData, PLANS } from '../data/seedData';
 
-const STORAGE_KEY = 'paylite_saas_state_v1';
+const STORAGE_KEY = 'paylite_saas_state_v2';
 
 // Role-Based Access Control matrix
 const PERMISSIONS = {

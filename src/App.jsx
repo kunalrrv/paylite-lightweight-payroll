@@ -20,6 +20,11 @@ import {
   resetState,
   saveState,
 } from './services/store';
+import {
+  CURRENT_LEAVE_YEAR,
+  getEmployeeYearBalance,
+  getLeaveYear,
+} from './utils/leaveUtils';
 
 function defaultPageForRole(role) {
   if (role === 'SUPER_ADMIN') return 'platform-overview';
@@ -388,14 +393,17 @@ export function App() {
     setState((prev) => {
       const req = prev.leaveRequests.find((l) => l.id === leaveId);
       if (!req) return prev;
-      const employees = prev.employees.map((emp) =>
-        emp.id === req.employeeId && req.paid
-          ? { ...emp, holidayUsed: Math.min(emp.holidayAllowance, (emp.holidayUsed || 0) + req.days) }
-          : emp
+      const nextRequests = prev.leaveRequests.map((l) =>
+        l.id === leaveId ? { ...l, status: 'Approved' } : l
       );
+      const employees = prev.employees.map((emp) => {
+        if (emp.id !== req.employeeId || !req.paid) return emp;
+        const currSummary = getEmployeeYearBalance(emp, nextRequests, CURRENT_LEAVE_YEAR);
+        return { ...emp, holidayUsed: currSummary.usedDays };
+      });
       return {
         ...prev,
-        leaveRequests: prev.leaveRequests.map((l) => (l.id === leaveId ? { ...l, status: 'Approved' } : l)),
+        leaveRequests: nextRequests,
         employees,
         auditLog: addAudit(prev, req.tenantId, currentUser.name, `Approved ${req.days}-day ${req.type} for ${req.employeeName}`),
       };
@@ -412,7 +420,22 @@ export function App() {
   }
 
   function handleSubmitLeave(payload) {
-    if (!activeTenant) return;
+    if (!activeTenant) return { ok: false, error: 'No active workspace.' };
+    if (effectiveRole === 'EMPLOYEE' && payload.paid) {
+      const emp = state.employees.find((e) => e.id === payload.employeeId && e.tenantId === activeTenant.id);
+      const targetYear = getLeaveYear(payload.startDate, CURRENT_LEAVE_YEAR);
+      const summary = getEmployeeYearBalance(emp, tenantLeaves, targetYear);
+      if (summary.availableToApply <= 0) {
+        const msg = `You have 0 paid leave days available for ${targetYear}. You cannot submit a paid leave request.`;
+        pushToast(msg, 'danger');
+        return { ok: false, error: msg };
+      }
+      if (payload.days > summary.availableToApply) {
+        const msg = `Requested ${payload.days} day(s) exceeds your available balance of ${summary.availableToApply} day(s) for ${targetYear}.`;
+        pushToast(msg, 'danger');
+        return { ok: false, error: msg };
+      }
+    }
     setState((prev) => ({
       ...prev,
       leaveRequests: [
@@ -421,13 +444,43 @@ export function App() {
           tenantId: activeTenant.id,
           ...payload,
           status: 'Pending',
-          createdAt: '2026-12-21',
+          createdAt: '2026-12-25',
         },
         ...prev.leaveRequests,
       ],
       auditLog: addAudit(prev, activeTenant.id, currentUser.name, `Submitted ${payload.days}-day ${payload.type} request for ${payload.employeeName}`),
     }));
     pushToast('Holiday / leave request submitted.');
+    return { ok: true };
+  }
+
+  function handleSetCarryForward(employeeId, targetYear, days, note = '') {
+    if (!activeTenant || !can(effectiveRole, 'leave.approve')) return;
+    const emp = state.employees.find((e) => e.id === employeeId && e.tenantId === activeTenant.id);
+    if (!emp) return;
+    const prevSummary = getEmployeeYearBalance(emp, tenantLeaves, targetYear - 1);
+    const clampedDays = Math.max(0, Math.min(prevSummary.remainingDays, Number(days) || 0));
+    setState((prev) => ({
+      ...prev,
+      employees: prev.employees.map((item) =>
+        item.id === employeeId && item.tenantId === activeTenant.id
+          ? {
+              ...item,
+              carryForwardByYear: {
+                ...(item.carryForwardByYear || {}),
+                [targetYear]: clampedDays,
+              },
+            }
+          : item
+      ),
+      auditLog: addAudit(
+        prev,
+        activeTenant.id,
+        currentUser.name,
+        `Set ${clampedDays} carry-forward day(s) into ${targetYear} for ${emp.fullName}${note ? ` (${note})` : ''}`
+      ),
+    }));
+    pushToast(`Carry forward updated: ${clampedDays} day(s) added to ${targetYear} for ${emp.fullName}.`);
   }
 
   function handleSaveSettings(patch) {
@@ -633,6 +686,7 @@ export function App() {
             onApproveLeave={handleApproveLeave}
             onRejectLeave={handleRejectLeave}
             onSubmitLeave={handleSubmitLeave}
+            onSetCarryForward={handleSetCarryForward}
           />
         );
       case 'settings':

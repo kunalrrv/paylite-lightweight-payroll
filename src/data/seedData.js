@@ -212,6 +212,16 @@ export function createSeedData() {
       title: 'Head Roaster',
     },
     {
+      id: 'u-h-emp-zero',
+      tenantId: 't-harbor',
+      employeeId: 'emp-h9',
+      name: 'Tessa Lindholm',
+      email: 'tessa@harborcoffee.co',
+      password: 'demo123',
+      role: 'EMPLOYEE',
+      title: 'Inventory Coordinator',
+    },
+    {
       id: 'u-k-admin',
       tenantId: 't-kite',
       employeeId: 'emp-k1',
@@ -240,7 +250,7 @@ export function createSeedData() {
       email: 'elena@harborcoffee.co', phone: '(503) 555-0112', designation: 'Founder & Owner',
       department: 'Leadership', employmentType: 'Full-time', status: 'Active', joiningDate: '2023-03-01',
       payType: 'salary', basePay: 96000, payFrequencyOverride: '', taxRate: 22, taxId: '•••-••-4810',
-      holidayAllowance: 20, holidayUsed: 6, holidayPayMultiplier: 1.0, overtimeMultiplier: 1.0,
+      holidayAllowance: 20, holidayUsed: 6, carryForwardByYear: { 2026: 2 }, holidayPayMultiplier: 1.0, overtimeMultiplier: 1.0,
       bankName: 'First Pacific Bank', bankLast4: '4821', routingCode: '123000220', emergencyContact: 'Victor Rostov · (503) 555-0113',
     },
     {
@@ -248,7 +258,7 @@ export function createSeedData() {
       email: 'devon@harborcoffee.co', phone: '(503) 555-0148', designation: 'People & Payroll Lead',
       department: 'Operations', employmentType: 'Full-time', status: 'Active', joiningDate: '2024-01-15',
       payType: 'salary', basePay: 72000, payFrequencyOverride: '', taxRate: 19, taxId: '•••-••-2291',
-      holidayAllowance: 18, holidayUsed: 5, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 18, holidayUsed: 5, carryForwardByYear: {}, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'Mercury Checking', bankLast4: '9042', routingCode: '021000021', emergencyContact: 'Jordan Brooks · (503) 555-0149',
     },
     {
@@ -256,7 +266,7 @@ export function createSeedData() {
       email: 'nadia@harborcoffee.co', phone: '(503) 555-0174', designation: 'Wholesale Account Manager',
       department: 'Sales', employmentType: 'Full-time', status: 'Active', joiningDate: '2024-05-06',
       payType: 'salary', basePay: 68000, payFrequencyOverride: '', taxRate: 18, taxId: '•••-••-6634',
-      holidayAllowance: 18, holidayUsed: 4, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 18, holidayUsed: 4, carryForwardByYear: {}, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'Columbia Credit Union', bankLast4: '3317', routingCode: '323070380', emergencyContact: 'Tobi Okafor · (503) 555-0175',
     },
     {
@@ -264,7 +274,7 @@ export function createSeedData() {
       email: 'sam@harborcoffee.co', phone: '(503) 555-0192', designation: 'Head Roaster',
       department: 'Roastery', employmentType: 'Full-time', status: 'Active', joiningDate: '2023-08-21',
       payType: 'salary', basePay: 65000, payFrequencyOverride: '', taxRate: 18, taxId: '•••-••-1940',
-      holidayAllowance: 18, holidayUsed: 5, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 18, holidayUsed: 5, carryForwardByYear: { 2026: 2 }, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'First Pacific Bank', bankLast4: '7764', routingCode: '123000220', emergencyContact: 'Anjali Patel · (503) 555-0193',
     },
     {
@@ -272,7 +282,7 @@ export function createSeedData() {
       email: 'clara@harborcoffee.co', phone: '(503) 555-0205', designation: 'Production Roaster',
       department: 'Roastery', employmentType: 'Full-time', status: 'Active', joiningDate: '2025-02-10',
       payType: 'hourly', basePay: 26, payFrequencyOverride: '', taxRate: 15, taxId: '•••-••-8812',
-      holidayAllowance: 15, holidayUsed: 3, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 15, holidayUsed: 3, carryForwardByYear: {}, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'Oregon Coast Bank', bankLast4: '5190', routingCode: '123205054', emergencyContact: 'Mateo Morales · (503) 555-0206',
     },
     {
@@ -280,7 +290,7 @@ export function createSeedData() {
       email: 'liam@harborcoffee.co', phone: '(503) 555-0218', designation: 'Cafe Shift Lead',
       department: 'Retail', employmentType: 'Full-time', status: 'Active', joiningDate: '2024-09-02',
       payType: 'hourly', basePay: 24, payFrequencyOverride: '', taxRate: 15, taxId: '•••-••-3109',
-      holidayAllowance: 15, holidayUsed: 6, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 15, holidayUsed: 6, carryForwardByYear: {}, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'Chase Personal', bankLast4: '6428', routingCode: '325070760', emergencyContact: 'Fiona Gallagher · (503) 555-0219',
     },
     {
@@ -288,7 +298,7 @@ export function createSeedData() {
       email: 'hana@harborcoffee.co', phone: '(503) 555-0231', designation: 'Quality & Cupping Specialist',
       department: 'Roastery', employmentType: 'Full-time', status: 'Active', joiningDate: '2025-04-01',
       payType: 'salary', basePay: 58000, payFrequencyOverride: '', taxRate: 17, taxId: '•••-••-7751',
-      holidayAllowance: 18, holidayUsed: 2, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 18, holidayUsed: 2, carryForwardByYear: { 2026: 1 }, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'Mercury Checking', bankLast4: '1183', routingCode: '021000021', emergencyContact: 'Kenji Takahashi · (503) 555-0232',
     },
     {
@@ -296,7 +306,7 @@ export function createSeedData() {
       email: 'benny@harborcoffee.co', phone: '(503) 555-0244', designation: 'Barista',
       department: 'Retail', employmentType: 'Part-time', status: 'Active', joiningDate: '2025-08-14',
       payType: 'hourly', basePay: 20, payFrequencyOverride: 'weekly', taxRate: 12, taxId: '•••-••-9023',
-      holidayAllowance: 10, holidayUsed: 1, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 10, holidayUsed: 1, carryForwardByYear: {}, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'Columbia Credit Union', bankLast4: '4055', routingCode: '323070380', emergencyContact: 'Rosa Alvarez · (503) 555-0245',
     },
     {
@@ -304,7 +314,7 @@ export function createSeedData() {
       email: 'tessa@harborcoffee.co', phone: '(503) 555-0269', designation: 'Inventory Coordinator',
       department: 'Operations', employmentType: 'Full-time', status: 'On Leave', joiningDate: '2024-11-18',
       payType: 'salary', basePay: 52000, payFrequencyOverride: '', taxRate: 16, taxId: '•••-••-5582',
-      holidayAllowance: 18, holidayUsed: 11, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
+      holidayAllowance: 18, holidayUsed: 18, carryForwardByYear: {}, holidayPayMultiplier: 1.5, overtimeMultiplier: 1.5,
       bankName: 'First Pacific Bank', bankLast4: '8829', routingCode: '123000220', emergencyContact: 'Erik Lindholm · (503) 555-0270',
     },
     {
@@ -539,30 +549,131 @@ export function createSeedData() {
   ];
 
   const leaveRequests = [
-    {
-      id: 'lv-1', tenantId: 't-harbor', employeeId: 'emp-h4', employeeName: 'Sam Patel',
-      type: 'Holiday Pay', startDate: '2026-12-24', endDate: '2026-12-26', days: 2,
-      paid: true, status: 'Pending', reason: 'Christmas holiday break with family.', createdAt: '2026-12-14',
-    },
+    // Harbor Coffee Roasters — 2027 / 2026 / 2025 (18 rows for pagination & Y/M/D filters)
     {
       id: 'lv-2', tenantId: 't-harbor', employeeId: 'emp-h5', employeeName: 'Clara Morales',
       type: 'Paid Time Off', startDate: '2027-01-04', endDate: '2027-01-05', days: 2,
       paid: true, status: 'Pending', reason: 'Short trip after year-end roasting rush.', createdAt: '2026-12-17',
     },
     {
+      id: 'lv-1', tenantId: 't-harbor', employeeId: 'emp-h4', employeeName: 'Sam Patel',
+      type: 'Holiday Pay', startDate: '2026-12-24', endDate: '2026-12-26', days: 2,
+      paid: true, status: 'Pending', reason: 'Christmas holiday break with family.', createdAt: '2026-12-14',
+    },
+    {
+      id: 'lv-h9-1', tenantId: 't-harbor', employeeId: 'emp-h9', employeeName: 'Tessa Lindholm',
+      type: 'Paid Time Off', startDate: '2026-12-07', endDate: '2026-12-18', days: 10,
+      paid: true, status: 'Approved', reason: 'Extended family travel (uses final 2026 balance).', createdAt: '2026-11-20',
+    },
+    {
       id: 'lv-3', tenantId: 't-harbor', employeeId: 'emp-h7', employeeName: 'Hana Takahashi',
-      type: 'Holiday Pay', startDate: '2026-11-26', endDate: '2026-11-26', days: 1,
+      type: 'Holiday Pay', startDate: '2026-11-26', endDate: '2026-11-27', days: 2,
       paid: true, status: 'Approved', reason: 'Thanksgiving holiday pay.', createdAt: '2026-11-12',
     },
+    {
+      id: 'lv-h4-a', tenantId: 't-harbor', employeeId: 'emp-h4', employeeName: 'Sam Patel',
+      type: 'Paid Time Off', startDate: '2026-10-12', endDate: '2026-10-14', days: 3,
+      paid: true, status: 'Approved', reason: 'Autumn hiking trip.', createdAt: '2026-09-28',
+    },
+    {
+      id: 'lv-h6-a', tenantId: 't-harbor', employeeId: 'emp-h6', employeeName: 'Liam Gallagher',
+      type: 'Paid Time Off', startDate: '2026-09-14', endDate: '2026-09-19', days: 6,
+      paid: true, status: 'Approved', reason: 'Coast week vacation.', createdAt: '2026-08-25',
+    },
+    {
+      id: 'lv-h1-a', tenantId: 't-harbor', employeeId: 'emp-h1', employeeName: 'Elena Rostova',
+      type: 'Paid Time Off', startDate: '2026-08-10', endDate: '2026-08-15', days: 6,
+      paid: true, status: 'Approved', reason: 'Annual summer break.', createdAt: '2026-07-18',
+    },
+    {
+      id: 'lv-h9-2', tenantId: 't-harbor', employeeId: 'emp-h9', employeeName: 'Tessa Lindholm',
+      type: 'Sick Leave', startDate: '2026-07-06', endDate: '2026-07-13', days: 8,
+      paid: true, status: 'Approved', reason: 'Medical recovery leave.', createdAt: '2026-07-02',
+    },
+    {
+      id: 'lv-h2-a', tenantId: 't-harbor', employeeId: 'emp-h2', employeeName: 'Devon Brooks',
+      type: 'Paid Time Off', startDate: '2026-06-15', endDate: '2026-06-19', days: 5,
+      paid: true, status: 'Approved', reason: 'Family reunion in Denver.', createdAt: '2026-05-20',
+    },
+    {
+      id: 'lv-h3-a', tenantId: 't-harbor', employeeId: 'emp-h3', employeeName: 'Nadia Okafor',
+      type: 'Paid Time Off', startDate: '2026-05-18', endDate: '2026-05-21', days: 4,
+      paid: true, status: 'Approved', reason: 'Spring break getaway.', createdAt: '2026-05-01',
+    },
+    {
+      id: 'lv-h5-a', tenantId: 't-harbor', employeeId: 'emp-h5', employeeName: 'Clara Morales',
+      type: 'Holiday Pay', startDate: '2026-04-06', endDate: '2026-04-08', days: 3,
+      paid: true, status: 'Approved', reason: 'Spring holiday days.', createdAt: '2026-03-21',
+    },
+    {
+      id: 'lv-h4-b', tenantId: 't-harbor', employeeId: 'emp-h4', employeeName: 'Sam Patel',
+      type: 'Holiday Pay', startDate: '2026-02-16', endDate: '2026-02-17', days: 2,
+      paid: true, status: 'Approved', reason: 'Presidents Day long weekend.', createdAt: '2026-02-02',
+    },
+    {
+      id: 'lv-h8-a', tenantId: 't-harbor', employeeId: 'emp-h8', employeeName: 'Benny Alvarez',
+      type: 'Sick Leave', startDate: '2026-01-22', endDate: '2026-01-22', days: 1,
+      paid: true, status: 'Approved', reason: 'Clinic appointment.', createdAt: '2026-01-21',
+    },
+    // 2025 Historical Vacations (drives carry-forward eligibility preview)
+    {
+      id: 'lv-h4-25', tenantId: 't-harbor', employeeId: 'emp-h4', employeeName: 'Sam Patel',
+      type: 'Paid Time Off', startDate: '2025-11-10', endDate: '2025-11-24', days: 15,
+      paid: true, status: 'Approved', reason: '2025 annual vacations & holiday break.', createdAt: '2025-10-15',
+    },
+    {
+      id: 'lv-h1-25', tenantId: 't-harbor', employeeId: 'emp-h1', employeeName: 'Elena Rostova',
+      type: 'Paid Time Off', startDate: '2025-09-01', endDate: '2025-09-14', days: 14,
+      paid: true, status: 'Approved', reason: '2025 summer & fall leave.', createdAt: '2025-08-10',
+    },
+    {
+      id: 'lv-h2-25', tenantId: 't-harbor', employeeId: 'emp-h2', employeeName: 'Devon Brooks',
+      type: 'Paid Time Off', startDate: '2025-08-04', endDate: '2025-08-18', days: 15,
+      paid: true, status: 'Approved', reason: '2025 annual vacation total.', createdAt: '2025-07-12',
+    },
+    {
+      id: 'lv-h3-25', tenantId: 't-harbor', employeeId: 'emp-h3', employeeName: 'Nadia Okafor',
+      type: 'Paid Time Off', startDate: '2025-07-14', endDate: '2025-07-26', days: 13,
+      paid: true, status: 'Approved', reason: '2025 summer travel.', createdAt: '2025-06-20',
+    },
+    {
+      id: 'lv-h7-25', tenantId: 't-harbor', employeeId: 'emp-h7', employeeName: 'Hana Takahashi',
+      type: 'Paid Time Off', startDate: '2025-10-06', endDate: '2025-10-16', days: 11,
+      paid: true, status: 'Approved', reason: '2025 family visit.', createdAt: '2025-09-14',
+    },
+    {
+      id: 'lv-h9-25', tenantId: 't-harbor', employeeId: 'emp-h9', employeeName: 'Tessa Lindholm',
+      type: 'Paid Time Off', startDate: '2025-06-02', endDate: '2025-06-19', days: 18,
+      paid: true, status: 'Approved', reason: 'Used full 2025 allowance.', createdAt: '2025-05-10',
+    },
+
+    // Kite & Compass Studio
     {
       id: 'lv-4', tenantId: 't-kite', employeeId: 'emp-k3', employeeName: 'Gabe Torres',
       type: 'Paid Time Off', startDate: '2026-12-28', endDate: '2026-12-30', days: 3,
       paid: true, status: 'Pending', reason: 'Year-end studio rest days.', createdAt: '2026-12-15',
     },
     {
+      id: 'lv-k2-26', tenantId: 't-kite', employeeId: 'emp-k2', employeeName: 'Mina Kwon',
+      type: 'Holiday Pay', startDate: '2026-11-26', endDate: '2026-11-27', days: 2,
+      paid: true, status: 'Approved', reason: 'Thanksgiving studio break.', createdAt: '2026-11-10',
+    },
+    {
+      id: 'lv-k1-25', tenantId: 't-kite', employeeId: 'emp-k1', employeeName: 'Omar Farah',
+      type: 'Paid Time Off', startDate: '2025-08-11', endDate: '2025-08-22', days: 12,
+      paid: true, status: 'Approved', reason: '2025 summer studio closure.', createdAt: '2025-07-15',
+    },
+
+    // Verbena Bakery Co.
+    {
       id: 'lv-5', tenantId: 't-verbena', employeeId: 'emp-v4', employeeName: 'Aisha Mensah',
       type: 'Holiday Pay', startDate: '2026-12-25', endDate: '2026-12-25', days: 1,
       paid: true, status: 'Approved', reason: 'Christmas Day holiday pay.', createdAt: '2026-12-08',
+    },
+    {
+      id: 'lv-v2-26', tenantId: 't-verbena', employeeId: 'emp-v2', employeeName: 'Priya Nair',
+      type: 'Paid Time Off', startDate: '2026-09-07', endDate: '2026-09-10', days: 4,
+      paid: true, status: 'Approved', reason: 'Labor Day week off.', createdAt: '2026-08-18',
     },
   ];
 

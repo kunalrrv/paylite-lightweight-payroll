@@ -7,6 +7,7 @@ const DEMO_HIGHLIGHTS = [
   { email: 'elena@harborcoffee.co', role: 'COMPANY_ADMIN', badge: 'badge-accent', desc: 'Harbor Coffee Roasters · Full access, billing & team roles' },
   { email: 'devon@harborcoffee.co', role: 'HR_MANAGER', badge: 'badge-success', desc: 'Harbor Coffee Roasters · Employees, payroll runs & leave' },
   { email: 'sam@harborcoffee.co', role: 'EMPLOYEE', badge: 'badge-neutral', desc: 'Harbor Coffee Roasters · Self-service payslips & holiday requests' },
+  { email: 'tessa@harborcoffee.co', role: 'EMPLOYEE', badge: 'badge-warning', desc: 'Harbor Coffee Roasters · 0 paid leaves left (tests leave guard)' },
   { email: 'omar@kitecompass.design', role: 'COMPANY_ADMIN', badge: 'badge-accent', desc: 'Kite & Compass Studio · Starter plan · Monthly payroll' },
   { email: 'priya@verbenabakery.co', role: 'HR_MANAGER', badge: 'badge-success', desc: 'Verbena Bakery Co. · Scale plan · Weekly payroll' },
 ];
